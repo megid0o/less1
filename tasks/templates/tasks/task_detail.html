@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ task.title }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Описание:</strong> {{ task.description|linebreaks }}</p>
+        <p><strong>Статус:</strong> {{ task.get_status_display }}</p>
+        <p><strong>Приоритет:</strong> {{ task.priority }}</p>
+        <p><strong>Срок выполнения:</strong> {{ task.due_date|default:"Не указан" }}</p>
+        <p><strong>Создано:</strong> {{ task.created_at|date:"d.m.Y H:i" }}</p>
+        <p><strong>Обновлено:</strong> {{ task.updated_at|date:"d.m.Y H:i" }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'task_update' task.id %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'task_delete' task.id %}" class="btn btn-danger">Удалить</a>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Назад к списку</a>
+        {% if task.status != 'done' %}
+            <a href="{% url 'task_complete' task.id %}" class="btn btn-success">Отметить как выполненную</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

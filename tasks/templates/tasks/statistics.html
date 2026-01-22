@@ -1,0 +1,44 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Статистика задач{% endblock %}
+
+{% block content %}
+<h1>Статистика задач</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Всего задач</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Выполнено</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ completed }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">В процессе</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ in_progress }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">К выполнению</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ todo }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'task_list' %}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}

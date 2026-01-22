@@ -12,6 +12,17 @@
     <a href="{% url 'tasks_by_status' 'done' %}" class="btn btn-outline-success">Выполнено</a>
 </div>
 
+<form method="post" action="{% url 'task_bulk_delete' %}" id="bulk-form">
+    {% csrf_token %}
+</form>
+
+<div class="mb-3">
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Создать задачу</a>
+    <button type="submit" form="bulk-form" class="btn btn-danger" onclick="return confirm('Удалить выбранные задачи?')">
+        Удалить выбранные
+    </button>
+</div>
+
 {% if tasks %}
 <table class="table table-striped">
     <thead>
@@ -47,6 +58,9 @@
                 {% if task.status != 'done' %}
                     <a href="{% url 'task_complete' task.id %}" class="btn btn-sm btn-success">Выполнить</a>
                 {% endif %}
+            </td>
+            <td>
+                <input type="checkbox" form="bulk-form" name="task_ids" value="{{ task.id }}">
             </td>
         </tr>
         {% endfor %}

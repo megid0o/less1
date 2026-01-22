@@ -8,16 +8,18 @@
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'task_list' %}">Лист задач</a>
-            <div class="navbar-nav">
-                <a class="nav-link" href="{% url 'task_list' %}">Все задачи</a>
-                <a class="nav-link" href="{% url 'task_create' %}">Создать</a>
-                <a class="nav-link" href="{% url 'task_search' %}">Поиск</a>
-                <a class="nav-link" href="{% url 'task_statistics' %}">Статистика</a>
-            </div>
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'task_list' %}">Лист задач</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="{% url 'task_list' %}">Все задачи</a>
+            <a class="nav-link" href="{% url 'task_create' %}">Создать</a>
+            <a class="nav-link" href="{% url 'task_search' %}">Поиск</a>
+            <a class="nav-link" href="{% url 'task_statistics' %}">Статистика</a>
+            <a class="nav-link" href="{% url 'task_dashboard' %}">Дашборд</a>
+            <a class="nav-link" href="{% url 'task_export' %}">Экспорт</a>
         </div>
-    </nav>
+    </div>
+</nav>
     
     <div class="container mt-4">
         {% if messages %}

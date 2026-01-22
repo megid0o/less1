@@ -1,135 +1,225 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse, JsonResponse
 from django.contrib import messages
+from django.views import View
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Task
+from django.views.generic import TemplateView
 from .forms import TaskForm
+from .mixins import SuccessMessageMixin, TaskFilterMixin
 
-def task_list(request):
-    tasks = Task.objects.all()
-    return render(request, 'tasks/task_list.html', {'tasks': tasks})
+class TaskListView(TaskFilterMixin, ListView):
+    model = Task
+    template_name = 'tasks/task_list.html'
+    context_object_name = 'tasks'
+    
+    def get_queryset(self):
+        return Task.objects.all().order_by('-created_at')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Все задачи'
+        return context
 
-def task_detail(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    return render(request, 'tasks/task_detail.html', {'task': task})
+class TaskDetailView(DetailView):
+    model = Task
+    template_name = 'tasks/task_detail.html'
+    context_object_name = 'task'
 
-def task_create(request):
-    if request.method == 'POST':
-        form = TaskForm(request.POST)
-        if form.is_valid():
-            task = form.save()
-            messages.success(request, 'Задача создана успешно')
-            return redirect('task_detail', task_id=task.id)
-    else:
-        form = TaskForm()
-    return render(request, 'tasks/task_form.html', {'form': form, 'title': 'Создать задачу'})
+class TaskCreateView(SuccessMessageMixin, CreateView):
+    success_message = "Задача создана успешно"
+    model = Task
+    form_class = TaskForm
+    template_name = 'tasks/task_form.html'
+    success_url = reverse_lazy('task_list')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Создать задачу'
+        return context
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Задача создана успешно')
+        return super().form_valid(form)
 
-def task_update(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    if request.method == 'POST':
-        form = TaskForm(request.POST, instance=task)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Задача обновлена')
-            return redirect('task_detail', task_id=task.id)
-    else:
-        form = TaskForm(instance=task)
-    return render(request, 'tasks/task_form.html', {'form': form, 'title': 'Редактировать задачу'})
+class TaskUpdateView(SuccessMessageMixin, UpdateView):
+    success_message = "Задача создана успешно"
+    model = Task
+    form_class = TaskForm
+    template_name = 'tasks/task_form.html'
+    
+    def get_success_url(self):
+        return reverse_lazy('task_detail', kwargs={'pk': self.object.pk})
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Редактировать задачу'
+        return context
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Задача обновлена')
+        return super().form_valid(form)
 
-def task_delete(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    if request.method == 'POST':
-        task.delete()
+class TaskDeleteView(DeleteView):
+    model = Task
+    template_name = 'tasks/task_confirm_delete.html'
+    success_url = reverse_lazy('task_list')
+    
+    def delete(self, request, *args, **kwargs):
         messages.success(request, 'Задача удалена')
+        return super().delete(request, *args, **kwargs)
+
+class TaskCompleteView(View):
+    def post(self, request, task_id):
+        task = get_object_or_404(Task, id=task_id)
+        task.status = 'done'
+        task.is_completed = True
+        task.save()
+        messages.success(request, 'Задача отмечена как выполненная')
         return redirect('task_list')
-    return render(request, 'tasks/task_confirm_delete.html', {'task': task})
 
-def task_complete(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    task.status = 'done'
-    task.is_completed = True
-    task.save()
-    messages.success(request, 'Задача отмечена как выполненная')
-    return redirect('task_list')
+class TaskArchiveView(View):
+    def post(self, request, task_id):
+        task = get_object_or_404(Task, id=task_id)
+        task.status = 'archived'
+        task.save()
+        messages.success(request, 'Задача перемещена в архив')
+        return redirect('task_list')
 
-def task_archive(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    task.status = 'archived'
-    task.save()
-    messages.success(request, 'Задача перемещена в архив')
-    return redirect('task_list')
+class TaskRestoreView(View):
+    def post(self, request, task_id):
+        task = get_object_or_404(Task, id=task_id)
+        task.status = 'todo'
+        task.save()
+        messages.success(request, 'Задача восстановлена')
+        return redirect('task_list')
 
-def task_restore(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    task.status = 'todo'
-    task.save()
-    messages.success(request, 'Задача восстановлена')
-    return redirect('task_list')
+class TasksByStatusView(ListView):
+    model = Task
+    template_name = 'tasks/task_list.html'
+    context_object_name = 'tasks'
+    
+    def get_queryset(self):
+        status = self.kwargs['status']
+        return Task.objects.filter(status=status)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        status = self.kwargs['status']
+        status_display = dict(Task.STATUS_CHOICES).get(status, status)
+        context['title'] = f'Задачи со статусом: {status_display}'
+        return context
 
-def tasks_by_status(request, status):
-    tasks = Task.objects.filter(status=status)
-    status_display = dict(Task.STATUS_CHOICES).get(status, status)
-    return render(request, 'tasks/task_list.html', {
-        'tasks': tasks,
-        'title': f'Задачи со статусом: {status_display}'
-    })
+class TasksByPriorityView(ListView):
+    model = Task
+    template_name = 'tasks/task_list.html'
+    context_object_name = 'tasks'
+    
+    def get_queryset(self):
+        priority = self.kwargs['priority']
+        return Task.objects.filter(priority=priority)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        priority = self.kwargs['priority']
+        context['title'] = f'Задачи с приоритетом: {priority}'
+        return context
 
-def tasks_by_priority(request, priority):
-    tasks = Task.objects.filter(priority=priority)
-    return render(request, 'tasks/task_list.html', {
-        'tasks': tasks,
-        'title': f'Задачи с приоритетом: {priority}'
-    })
+class TaskSearchView(View):
+    def get(self, request):
+        query = request.GET.get('q', '')
+        if query:
+            tasks = Task.objects.filter(title__icontains=query) | Task.objects.filter(description__icontains=query)
+        else:
+            tasks = Task.objects.none()
+        
+        return render(request, 'tasks/task_list.html', {
+            'tasks': tasks,
+            'query': query,
+            'title': f'Результаты поиска: {query}'
+        })
 
-def task_search(request):
-    query = request.GET.get('q', '')
-    if query:
-        tasks = Task.objects.filter(title__icontains=query) | Task.objects.filter(description__icontains=query)
-    else:
-        tasks = Task.objects.none()
-    return render(request, 'tasks/task_list.html', {
-        'tasks': tasks,
-        'query': query,
-        'title': f'Результаты поиска: {query}'
-    })
+class ApiTaskListView(View):
+    def get(self, request):
+        tasks = Task.objects.all()
+        data = [
+            {
+                'id': task.id,
+                'title': task.title,
+                'status': task.status,
+                'priority': task.priority,
+                'created_at': task.created_at.strftime('%Y-%m-%d %H:%M:%S'),
+            }
+            for task in tasks
+        ]
+        return JsonResponse(data, safe=False)
 
-def api_task_list(request):
-    tasks = Task.objects.all()
-    data = [
-        {
+class ApiTaskDetailView(View):
+    def get(self, request, task_id):
+        task = get_object_or_404(Task, id=task_id)
+        data = {
             'id': task.id,
             'title': task.title,
+            'description': task.description,
             'status': task.status,
             'priority': task.priority,
+            'due_date': str(task.due_date) if task.due_date else None,
             'created_at': task.created_at.strftime('%Y-%m-%d %H:%M:%S'),
+            'updated_at': task.updated_at.strftime('%Y-%m-%d %H:%M:%S'),
+            'is_completed': task.is_completed,
         }
-        for task in tasks
-    ]
-    return JsonResponse(data, safe=False)
+        return JsonResponse(data)
 
-def api_task_detail(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
-    data = {
-        'id': task.id,
-        'title': task.title,
-        'description': task.description,
-        'status': task.status,
-        'priority': task.priority,
-        'due_date': str(task.due_date) if task.due_date else None,
-        'created_at': task.created_at.strftime('%Y-%m-%d %H:%M:%S'),
-        'updated_at': task.updated_at.strftime('%Y-%m-%d %H:%M:%S'),
-        'is_completed': task.is_completed,
-    }
-    return JsonResponse(data)
+class TaskStatisticsView(View):
+    def get(self, request):
+        total = Task.objects.count()
+        completed = Task.objects.filter(status='done').count()
+        in_progress = Task.objects.filter(status='in_progress').count()
+        todo = Task.objects.filter(status='todo').count()
+        
+        return render(request, 'tasks/statistics.html', {
+            'total': total,
+            'completed': completed,
+            'in_progress': in_progress,
+            'todo': todo,
+        })
 
-def task_statistics(request):
-    total = Task.objects.count()
-    completed = Task.objects.filter(status='done').count()
-    in_progress = Task.objects.filter(status='in_progress').count()
-    todo = Task.objects.filter(status='todo').count()
+class TaskExportView(View):
+    def get(self, request):
+        tasks = Task.objects.all()
+        csv_content = "ID,Title,Status,Priority,Due Date,Created\n"
+        
+        for task in tasks:
+            csv_content += f"{task.id},{task.title},{task.status},{task.priority},{task.due_date},{task.created_at}\n"
+        
+        response = HttpResponse(csv_content, content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename="tasks_export.csv"'
+        return response
+
+class TaskImportView(View):
+    def get(self, request):
+        return render(request, 'tasks/import.html')
     
-    return render(request, 'tasks/statistics.html', {
-        'total': total,
-        'completed': completed,
-        'in_progress': in_progress,
-        'todo': todo,
-    })
+    def post(self, request):
+        messages.info(request, 'Функция импорта в разработке')
+        return redirect('task_list')
+
+class TaskDashboardView(TemplateView):
+    template_name = 'tasks/dashboard.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['total_tasks'] = Task.objects.count()
+        context['recent_tasks'] = Task.objects.order_by('-created_at')[:5]
+        context['high_priority_tasks'] = Task.objects.filter(priority=1)[:5]
+        return context
+
+class TaskBulkDeleteView(View):
+    def post(self, request):
+        task_ids = request.POST.getlist('task_ids')
+        if task_ids:
+            Task.objects.filter(id__in=task_ids).delete()
+            messages.success(request, f'Удалено {len(task_ids)} задач')
+        return redirect('task_list')

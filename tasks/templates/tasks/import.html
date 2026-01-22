@@ -1,0 +1,14 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Импорт задач{% endblock %}
+
+{% block content %}
+<h1>Импорт задач</h1>
+
+<div class="alert alert-info">
+    <p>Функция импорта задач в разработке.</p>
+    <p>В будущем здесь можно будет загружать CSV файлы с задачами.</p>
+</div>
+
+<a href="{% url 'task_list' %}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Статистика задач{% endblock %}
+
+{% block content %}
+<h1><i class="fas fa-chart-pie"></i> Статистика задач</h1>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h5>Всего задач</h5>
+                <h2>{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h5>Выполнено</h5>
+                <h2>{{ completed }}</h2>
+                <p>{{ completed_percentage }}%</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h5>В процессе</h5>
+                <h2>{{ in_progress }}</h2>
+                <p>{{ in_progress_percentage }}%</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h5>К выполнению</h5>
+                <h2>{{ todo }}</h2>
+                <p>{{ todo_percentage }}%</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-chart-bar"></i> Распределение по приоритетам</h4>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>Приоритет</th>
+                        <th>Количество</th>
+                        <th>Процент</th>
+                    </tr>
+                    {% for priority in priority_stats %}
+                    <tr>
+                        <td class="priority-{{ priority.priority }}">
+                            <i class="fas fa-flag"></i> {{ priority.priority }}
+                        </td>
+                        <td>{{ priority.count }}</td>
+                        <td>{{ priority.percentage }}%</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-calendar"></i> Активность по дням</h4>
+            </div>
+            <div class="card-body">
+                <p>Задачи созданы за последние 30 дней: {{ recent_tasks }}</p>
+                <p>Среднее в день: {{ avg_per_day|floatformat:1 }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'task_list' %}" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> Назад к списку
+    </a>
+</div>
+{% endblock %}

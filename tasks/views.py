@@ -9,19 +9,36 @@ from .models import Task
 from django.views.generic import TemplateView
 from .forms import TaskForm
 from .mixins import SuccessMessageMixin, TaskFilterMixin
+from datetime import date
 
-class TaskListView(TaskFilterMixin, ListView):
+class TaskListView(ListView):
     model = Task
     template_name = 'tasks/task_list.html'
     context_object_name = 'tasks'
     
     def get_queryset(self):
-        return Task.objects.all().order_by('-created_at')
+        queryset = Task.objects.all().order_by('-created_at')
+        status = self.request.GET.get('status')
+        priority = self.request.GET.get('priority')
+        
+        if status:
+            queryset = queryset.filter(status=status)
+        if priority:
+            queryset = queryset.filter(priority=priority)
+        
+        return queryset
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Все задачи'
+        context['today'] = date.today()
+        context['tasks_todo'] = Task.objects.filter(status='todo')
+        context['tasks_in_progress'] = Task.objects.filter(status='in_progress')
+        context['tasks_done'] = Task.objects.filter(status='done')
+        context['tasks_archived'] = Task.objects.filter(status='archived')
         return context
+
+
 
 class TaskDetailView(DetailView):
     model = Task
@@ -172,6 +189,8 @@ class ApiTaskDetailView(View):
         }
         return JsonResponse(data)
 
+from django.db.models import Count
+
 class TaskStatisticsView(View):
     def get(self, request):
         total = Task.objects.count()
@@ -179,11 +198,36 @@ class TaskStatisticsView(View):
         in_progress = Task.objects.filter(status='in_progress').count()
         todo = Task.objects.filter(status='todo').count()
         
+        completed_percentage = round((completed / total * 100) if total > 0 else 0, 1)
+        in_progress_percentage = round((in_progress / total * 100) if total > 0 else 0, 1)
+        todo_percentage = round((todo / total * 100) if total > 0 else 0, 1)
+        
+        priority_stats = []
+        for i in range(1, 5):
+            count = Task.objects.filter(priority=i).count()
+            percentage = round((count / total * 100) if total > 0 else 0, 1)
+            priority_stats.append({
+                'priority': i,
+                'count': count,
+                'percentage': percentage
+            })
+
+        from datetime import datetime, timedelta
+        month_ago = datetime.now() - timedelta(days=30)
+        recent_tasks = Task.objects.filter(created_at__gte=month_ago).count()
+        avg_per_day = recent_tasks / 30 if recent_tasks > 0 else 0
+        
         return render(request, 'tasks/statistics.html', {
             'total': total,
             'completed': completed,
             'in_progress': in_progress,
             'todo': todo,
+            'completed_percentage': completed_percentage,
+            'in_progress_percentage': in_progress_percentage,
+            'todo_percentage': todo_percentage,
+            'priority_stats': priority_stats,
+            'recent_tasks': recent_tasks,
+            'avg_per_day': avg_per_day,
         })
 
 class TaskExportView(View):

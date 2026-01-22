@@ -1,0 +1,120 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}API Данные{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-database"></i> Данные из API</h1>
+
+<div class="alert alert-info">
+    <h4><i class="fas fa-info-circle"></i> Информация</h4>
+    <p>Данные загружены с фейкового API: <strong>https://jsonplaceholder.typicode.com/posts</strong></p>
+    <p>Всего получено записей: <span class="badge bg-primary">{{ posts|length }}</span></p>
+</div>
+
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Запись #{{ post.id }}</h5>
+                <span class="badge {% cycle 'bg-primary' 'bg-success' 'bg-warning' 'bg-info' 'bg-danger' %}">
+                    ID: {{ post.id }}
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title|title }}</h5>
+                <p class="card-text">{{ post.body|capfirst }}</p>
+                
+                <div class="mt-3">
+                    <span class="badge bg-secondary">User ID: {{ post.userId|default:"1" }}</span>
+                    {% if forloop.counter <= 3 %}
+                    <span class="badge bg-success">Популярное</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">
+                    <i class="fas fa-calendar"></i> Дата создания: {% now "d.m.Y" %}
+                </small>
+                <button class="btn btn-sm btn-outline-primary float-end" data-bs-toggle="modal" data-bs-target="#modal{{ post.id }}">
+                    <i class="fas fa-eye"></i> Подробнее
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modal{{ post.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Запись #{{ post.id }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>{{ post.title|title }}</h6>
+                    <p>{{ post.body|capfirst }}</p>
+                    <hr>
+                    <p><strong>Полные данные:</strong></p>
+                    <pre class="bg-light p-3">{{ post|pprint }}</pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card mt-4 shadow">
+    <div class="card-header bg-primary text-white">
+        <h4><i class="fas fa-code"></i> Информация о запросах</h4>
+    </div>
+    <div class="card-body">
+        <h5>Пример кода для получения данных:</h5>
+        <pre class="bg-dark text-light p-3">
+import requests
+import json
+
+# Получение данных из API
+response = requests.get('https://jsonplaceholder.typicode.com/posts')
+data = response.json()
+
+# Вывод первых 10 записей
+for post in data[:10]:
+    print(f"ID: {post['id']}")
+    print(f"Title: {post['title']}")
+    print(f"Body: {post['body']}")
+    print("-" * 50)
+        </pre>
+        
+        <h5 class="mt-4">Используемые технологии:</h5>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fab fa-python text-primary"></i> Python requests</h6>
+                        <p>Библиотека для HTTP-запросов</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-server text-success"></i> JSONPlaceholder</h6>
+                        <p>Фейковый API для тестирования</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-exchange-alt text-warning"></i> Django Views</h6>
+                        <p>Обработка данных в представлениях</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

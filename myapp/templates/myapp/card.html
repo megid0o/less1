@@ -1,0 +1,199 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Карточка объекта{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-id-card"></i> Карточка объекта</h1>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-gradient bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0"><i class="fas fa-user"></i> Профиль разработчика</h3>
+                    <span class="badge bg-success">Активен</span>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <img src="https://via.placeholder.com/150" class="img-fluid rounded-circle mb-3" alt="Аватар">
+                        <h4>Иван Петров</h4>
+                        <p class="text-muted">Django Разработчик</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Python</span>
+                            <span class="badge bg-success">Django</span>
+                            <span class="badge bg-info">JavaScript</span>
+                            <span class="badge bg-warning">Docker</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <h5><i class="fas fa-info-circle text-primary"></i> Информация</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th width="30%">Должность:</th>
+                                <td>Senior Django Developer</td>
+                            </tr>
+                            <tr>
+                                <th>Опыт:</th>
+                                <td>5+ лет</td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>ivan.petrov@example.com</td>
+                            </tr>
+                            <tr>
+                                <th>Телефон:</th>
+                                <td>+7 (999) 123-45-67</td>
+                            </tr>
+                            <tr>
+                                <th>Локация:</th>
+                                <td>Москва, Россия</td>
+                            </tr>
+                            <tr>
+                                <th>GitHub:</th>
+                                <td><a href="#">github.com/ivanpetrov</a></td>
+                            </tr>
+                        </table>
+                        
+                        <h5 class="mt-4"><i class="fas fa-star text-warning"></i> Навыки</h5>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Django/Django REST</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Python</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>PostgreSQL/MySQL</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Docker</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h5><i class="fas fa-briefcase text-success"></i> Проекты</h5>
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>E-commerce платформа</h6>
+                                <p class="small">Полноценный интернет-магазин на Django с платежной системой</p>
+                                <span class="badge bg-primary">Django</span>
+                                <span class="badge bg-success">PostgreSQL</span>
+                                <span class="badge bg-warning">Celery</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>API для мобильного приложения</h6>
+                                <p class="small">REST API на Django REST Framework для iOS/Android приложения</p>
+                                <span class="badge bg-primary">DRF</span>
+                                <span class="badge bg-info">JWT</span>
+                                <span class="badge bg-success">Redis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer text-center">
+                <button class="btn btn-primary me-2"><i class="fas fa-envelope"></i> Написать</button>
+                <button class="btn btn-outline-primary me-2"><i class="fas fa-download"></i> Скачать резюме</button>
+                <button class="btn btn-outline-success"><i class="fas fa-share-alt"></i> Поделиться</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <h3 class="mb-4">Другие карточки</h3>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-laptop-code"></i> Проект</h5>
+            </div>
+            <div class="card-body">
+                <h5>Веб-приложение</h5>
+                <p>Корпоративный портал для управления задачами</p>
+                <div class="mb-3">
+                    <span class="badge bg-primary">Django</span>
+                    <span class="badge bg-info">Vue.js</span>
+                    <span class="badge bg-success">Docker</span>
+                </div>
+                <p class="small text-muted">Статус: <span class="text-success">В продакшене</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-tools"></i> Инструмент</h5>
+            </div>
+            <div class="card-body">
+                <h5>Админ-панель</h5>
+                <p>Кастомная админка для управления контентом</p>
+                <div class="mb-3">
+                    <span class="badge bg-primary">Django Admin</span>
+                    <span class="badge bg-success">Chart.js</span>
+                    <span class="badge bg-info">Bootstrap</span>
+                </div>
+                <p class="small text-muted">Статус: <span class="text-warning">В разработке</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-book"></i> Документация</h5>
+            </div>
+            <div class="card-body">
+                <h5>API Документация</h5>
+                <p>Полная документация по API endpoints</p>
+                <div class="mb-3">
+                    <span class="badge bg-primary">Swagger</span>
+                    <span class="badge bg-success">OpenAPI</span>
+                    <span class="badge bg-warning">Redoc</span>
+                </div>
+                <p class="small text-muted">Статус: <span class="text-info">Запланировано</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

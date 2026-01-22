@@ -1,0 +1,172 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Сортированный список{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-list-ol"></i> Сортированный список</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-sort-alpha-down"></i> Список технологий</h4>
+            </div>
+            <div class="card-body">
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">Основные компоненты Django</div>
+                            <ul class="list-unstyled mt-2">
+                                <li><i class="fas fa-check text-success"></i> Models (Модели)</li>
+                                <li><i class="fas fa-check text-success"></i> Views (Представления)</li>
+                                <li><i class="fas fa-check text-success"></i> Templates (Шаблоны)</li>
+                                <li><i class="fas fa-check text-success"></i> URLs (Маршрутизация)</li>
+                            </ul>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">4</span>
+                    </li>
+                    
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">Базы данных</div>
+                            <ul class="list-unstyled mt-2">
+                                <li><i class="fas fa-database"></i> PostgreSQL</li>
+                                <li><i class="fas fa-database"></i> MySQL</li>
+                                <li><i class="fas fa-database"></i> SQLite</li>
+                                <li><i class="fas fa-database"></i> MongoDB (через djongo)</li>
+                            </ul>
+                        </div>
+                        <span class="badge bg-success rounded-pill">4</span>
+                    </li>
+                    
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">Дополнительные модули</div>
+                            <div class="mt-2">
+                                <span class="badge bg-info">Django REST Framework</span>
+                                <span class="badge bg-info">Django Channels</span>
+                                <span class="badge bg-info">Django Celery</span>
+                                <span class="badge bg-info">Django Debug Toolbar</span>
+                                <span class="badge bg-info">Django Allauth</span>
+                            </div>
+                        </div>
+                        <span class="badge bg-warning rounded-pill">5+</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4><i class="fas fa-tasks"></i> Задачи по приоритету</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1"><i class="fas fa-fire text-danger"></i> Высокий приоритет</h5>
+                            <small class="text-danger">Срочно</small>
+                        </div>
+                        <p class="mb-1">Настроить деплой проекта на сервер</p>
+                        <small>Дедлайн: -</small>
+                    </a>
+                    
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1"><i class="fas fa-exclamation-triangle text-warning"></i> Средний приоритет</h5>
+                            <small class="text-warning">В процессе</small>
+                        </div>
+                        <p class="mb-1">Добавить аутентификацию пользователей</p>
+                        <small>Дедлайн: -</small>
+                    </a>
+                    
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1"><i class="fas fa-check-circle text-success"></i> Низкий приоритет</h5>
+                            <small class="text-success">Планируется</small>
+                        </div>
+                        <p class="mb-1">Обновить документацию проекта</p>
+                        <small>Дедлайн:-</small>
+                    </a>
+                    
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1"><i class="fas fa-clock text-secondary"></i> Отложенные</h5>
+                            <small class="text-secondary">На потом</small>
+                        </div>
+                        <p class="mb-1">Добавить мультиязычность</p>
+                        <small>Дедлайн: месяц</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4 shadow">
+    <div class="card-header bg-info text-white">
+        <h4><i class="fas fa-layer-group"></i> Вложенные списки</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Фронтенд технологии</h5>
+                <ul>
+                    <li>HTML5
+                        <ul>
+                            <li>Семантические теги</li>
+                            <li>Формы и валидация</li>
+                        </ul>
+                    </li>
+                    <li>CSS3
+                        <ul>
+                            <li>Flexbox</li>
+                            <li>Grid</li>
+                            <li>Анимации</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Бэкенд технологии</h5>
+                <ul>
+                    <li>Python
+                        <ul>
+                            <li>Django</li>
+                            <li>FastAPI</li>
+                            <li>Flask</li>
+                        </ul>
+                    </li>
+                    <li>Базы данных
+                        <ul>
+                            <li>SQL</li>
+                            <li>NoSQL</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Инструменты</h5>
+                <ul>
+                    <li>Системы контроля версий
+                        <ul>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>GitLab</li>
+                        </ul>
+                    </li>
+                    <li>Деплой
+                        <ul>
+                            <li>Docker</li>
+                            <li>Nginx</li>
+                            <li>Gunicorn</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

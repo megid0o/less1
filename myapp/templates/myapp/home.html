@@ -1,57 +1,30 @@
 {% extends 'myapp/base.html' %}
 
-{% block title %}Главная страница{% endblock %}
+{% block title %}Домашняя страница{% endblock %}
 
 {% block content %}
-<div class="text-center mb-5">
-    <h1 class="display-4">Django Project</h1>
-</div>
-
-<div class="row">
-    <div class="col-md-3 mb-4">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-list-ol fa-3x text-primary mb-3"></i>
-                <h5 class="card-title">Сортированный список</h5>
-                <p class="card-text">Пример вложенного сортированного списка с различными элементами.</p>
-                <a href="{% url 'sorted_list' %}" class="btn btn-primary">Перейти</a>
+<div class="container">
+    <h1 class="text-center mb-4">Домашняя страница</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Информация</h5>
+                    <p class="card-text">Добро пожаловать на домашнюю страницу Django приложения.</p>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <div class="col-md-3 mb-4">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-id-card fa-3x text-success mb-3"></i>
-                <h5 class="card-title">Карточка объекта</h5>
-                <p class="card-text">Детальная карточка с информацией об объекте.</p>
-                <a href="{% url 'card' %}" class="btn btn-success">Перейти</a>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-3 mb-4">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-database fa-3x text-warning mb-3"></i>
-                <h5 class="card-title">API Данные</h5>
-                <p class="card-text">Данные, полученные из фейкового API.</p>
-                <a href="{% url 'api_data' %}" class="btn btn-warning">Перейти</a>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-3 mb-4">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-code fa-3x text-info mb-3"></i>
-                <h5 class="card-title">О проекте</h5>
-                <p class="card-text">Django проект.</p>
-                <a href="#" class="btn btn-info">Подробнее</a>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Навигация</h5>
+                    <p class="card-text">Используйте навбар для перехода между страницами.</p>
+                    <a href="{% url 'login' %}" class="btn btn-primary">Перейти к логину</a>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
-
 {% endblock %}

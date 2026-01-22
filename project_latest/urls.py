@@ -5,4 +5,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('myapp.urls')),
     path('icecream/', include('icecream.urls')),
+    path('bb/', include('bb.urls')),
 ]

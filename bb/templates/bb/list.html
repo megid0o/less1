@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Объявления</title>
+</head>
+<body>
+    <h1>Список объявлений</h1>
+    <ul>
+        {% for bb in bbs %}
+        <li>{{ bb.id }}: {{ bb.title }} - {{ bb.price }} руб.</li>
+        {% empty %}
+        <li>Нет объявлений</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

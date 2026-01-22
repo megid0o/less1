@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Киоски</title>
+</head>
+<body>
+    <h1>Киоски с мороженным</h1>
+    <ul>
+        {% for kiosk in kiosks %}
+        <li>{{ kiosk.get_id_name }} - {{ kiosk.get_working_hours }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -6,4 +6,5 @@ urlpatterns = [
     path('', include('myapp.urls')),
     path('icecream/', include('icecream.urls')),
     path('bb/', include('bb.urls')),
+    path('tasks/', include('tasks.urls')),
 ]

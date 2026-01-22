@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'myapp',
     'icecream',
     'bb',
+    'tasks',
 ]
 
 MIDDLEWARE = [
